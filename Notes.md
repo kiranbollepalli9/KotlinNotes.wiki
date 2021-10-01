@@ -29,4 +29,5 @@ fun main() {
      val perimeter = (height + length) * 2
   }
 ```
- Adding  var/val to constructor parameters is optional. if we add then compiler will treat them as member variables. If not it will treat them as arguments for constructor only. In above case class has only 2 member variable 'perimeter, length'.
+ Adding  var/val to constructor parameters is optional. if we add then compiler will treat them as member variables. If not, it will treat them as arguments for constructor only. 
+In above sample code, it will create only 2 member variable 'perimeter, length'.
