@@ -4,4 +4,5 @@
 * If two import class names are clashing we can avoid ambiguity by using  "as" key word.
 
 `import com.sample.Message 
+
 import com.anoothersample.Message as testMessage`
