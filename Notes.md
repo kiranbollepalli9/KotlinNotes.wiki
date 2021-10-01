@@ -21,6 +21,8 @@ fun main() {
 * val   === final
 * var   === non final variable.
 * Unit  === void. unlike in java if a function/method don't return any value we dont need to explicitly mention Unit in function signature.
+* is === instanceof. "is" will check and cast too that means we can directly call methods on casted object. Behind the scenes (decomiled code), it will add casting every time we use. ex:((String)x) 
+
 
 ### What happens if we don't mention var/val to the parameters in primary constructor of kotlin.
 
@@ -31,3 +33,18 @@ fun main() {
 ```
  Adding  var/val to constructor parameters is optional. if we add then compiler will treat them as member variables. If not, it will treat them as arguments for constructor only. 
 In above sample code, it will create only 2 member variable 'perimeter, length'.
+
+### Types:
+* In Kotlin, everything is an object in the sense that we can call member functions and properties on any variable
+* Unlike some other languages, there are no implicit widening conversions for numbers in Kotlin. For example, a function with a Double parameter can be called only on Double values, but not Float, Int, or other numeric values.
+* Some types can have a special internal representation - for example, numbers, characters and booleans can be represented as primitive values at runtime - but to the user they look like ordinary classes.
+```
+ val one = 1     => Decompiled version int one  = 1
+ val oneLong = 1L  ==>  long oneLong = 1L
+
+one.times(3)    ==> int var10000 = one * 3
+```
+
+### Static variables and methods/functions in Kotlin?
+
+
