@@ -16,3 +16,17 @@ fun main() {
 * It will create public static void main (String[] var0).
 * It will create corresponding main() of kotlin file we wrote and call it from main(String[] var0) method.
 * In kotlin file it looks like it is totally different from java i.e., main function no need to be wrapped in class. But under the hood, kotlin compiler generates code for us.
+
+### Kotlin vs Java
+* val   === final
+* var   === non final variable.
+* Unit  === void. unlike in java if a function/method don't return any value we dont need to explicitly mention Unit in function signature.
+
+### What happens if we don't mention var/val to the parameters in primary constructor of kotlin.
+
+```
+ class Rectangle(height: Double, val length: Double) {
+     val perimeter = (height + length) * 2
+  }
+```
+ Adding  var/val to constructor parameters is optional. if we add then compiler will treat them as member variables. If not it will treat them as arguments for constructor only. In above case class has only 2 member variable 'perimeter, length'.
