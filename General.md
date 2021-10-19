@@ -18,10 +18,12 @@ fun main() {
 * In kotlin file it looks like it is totally different from java i.e., main function no need to be wrapped in class. But under the hood, kotlin compiler generates code for us.
 
 ### Kotlin vs Java
+* Any  === Object - Just like java. Any is common/default super class. It has 3 methods, equals(), hashcode(). toString().
 * val   === final
 * var   === non final variable.
 * Unit  === void. unlike in java if a function/method don't return any value we dont need to explicitly mention Unit in function signature.
 * is === instanceof. "is" will check and cast too that means we can directly call methods on casted object. Behind the scenes (decomiled code), it will add casting every time we use. ex:((String)x) 
+* abstract class: unlike java, a kotlin abstract class should have atmleast one abstract method.
 
 
 ### What happens if we don't mention var/val to the parameters in primary constructor of kotlin.
