@@ -73,3 +73,6 @@ public final class Person {
            lastName = lName
       }
 ```
+
+Abstract class:
+* Unlike Java, a kotlin abstract class should have at least one abstract function.
