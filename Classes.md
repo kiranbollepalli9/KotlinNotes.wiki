@@ -60,6 +60,15 @@ public final class Person {
 }
 ```
 * Secondary Constructor:
-    A kotlin class can have multiple secondary constructors.
-    var / val on secondary constructor parameters are not allowed. i.e., secondary constructor params can not become member variables.
-    To make 
+    * A kotlin class can have multiple secondary constructors.
+    * If class has primary constructor, then each secondary constructor need to deligate to primary constructor, either directly or indirectly through another secondary constructor.
+    * var / val on secondary constructor parameters are not allowed. i.e., secondary constructor params can not become member variables.
+    * So, how to have member variables other than from primary constructor? using "lateinit var".
+
+```
+ lateinit var  lastName:String
+
+      constructor( firstName: String, lName: String, age:Int ): this(firstName, age) {
+           lastName = lName
+      }
+```
