@@ -59,3 +59,7 @@ public final class Person {
    }
 }
 ```
+* Secondary Constructor:
+    A kotlin class can have multiple secondary constructors.
+    var / val on secondary constructor parameters are not allowed. i.e., secondary constructor params can not become member variables.
+    To make 
