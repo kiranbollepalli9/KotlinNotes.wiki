@@ -9,8 +9,9 @@
 ```
 * Unlike java, primary constructor in kotlin just have variables initialization not logic. we can write logic in "init" block. 
 * A class can have multiple init blocks. they will be executed from top to bottom.
-* In decompiled java code, A constructor will be created from primary constructor params and init blocks will be converted as statements.
-* Due to above reason, **in init blocks primary constructor params can be used directly not but not secondary constructor's params.**
+* In decompiled java code, A constructor will be created from primary constructor params and init blocks will be converted as statements of constructor.
+* Due to above reason, primary constructor params can be used in init blocks directly but not  Secondary constructor params.
+* Due to same reason, init blocks are executed before secondary constructor bodies.
  Kotlin:
 ```
   class Person(var name:String, val age:Int) {
