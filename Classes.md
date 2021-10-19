@@ -94,6 +94,19 @@ class Derived: Base {
     }
 }
 ```
+```
+open class Shape { }
+
+class Rectangle: Shape {} -- This gives a compilation error saying we should call superclass constructor. 
+
+class Rectangle: Shape() {} -- Valid
+
+class Rectangle(): Shape() {} -- Valid
+
+class Rectangle: Shape {
+    constructor():super(){} -- Valid
+}
+```
 
 * By default, all kotlin classes are final i.e., not inheritable. To make a class inheritable use "open" keyword before class declaration.
 * "open" keyword is not required for abstract class.
