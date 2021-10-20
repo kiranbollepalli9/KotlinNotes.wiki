@@ -94,6 +94,13 @@ class Derived: Base {
     }
 }
 ```
+
+* By default, all kotlin classes are final i.e., not inheritable. To make a class inheritable use "open" keyword before class declaration.
+* "open" keyword is not required for abstract class.
+* If derived class has primary constructor, then it should supply params for base class primary constructor. Refer above example.
+* If derived class dont have primary constructor then secondary constructor should call base class primary constructor. Refer above example.
+* We can override properties too by using "open" keyword for member variable. In derived class we need to use "override" keyword. While overriding, we can make val variable to var in derived class but not vice versa. Reason: val variable will generate getter method. when we change val variable as var in derived class it will use getter from superclass and adds setter method. If base class has var variable( it will have setter and getters), In derivedclass if we change it to val, it should have only getter. This restriction is not possible.
+
 ```
 open class Shape { }
 
@@ -107,9 +114,8 @@ class Rectangle: Shape {
     constructor():super(){} -- Valid
 }
 ```
-
-* By default, all kotlin classes are final i.e., not inheritable. To make a class inheritable use "open" keyword before class declaration.
-* "open" keyword is not required for abstract class.
-* If derived class has primary constructor, then it should supply params for base class primary constructor. Refer above example.
-* If derived class dont have primary constructor then secondary constructor should call base class primary constructor. Refer above example.
-* We can override properties too by using "open" keyword for member variable. In derived class we need to use "override" keyword. While overriding, we can make val variable to var in derived class but not vice versa. Reason: val variable will generate getter method. when we change val variable as var in derived class it will use getter from superclass and adds setter method. If base class has var variable( it will have setter and getters), In derivedclass if we change it to val, it should have only getter. This restriction is not possible.
+* If a class is derived from a class and interface which has same function, there will be ambiguity for compiler while calling it from derived class. To avoid it we can specify which superclass method to call by using following notation.
+```
+ super<Base>.draw()
+ super<CustomInterface>.draw()
+```
