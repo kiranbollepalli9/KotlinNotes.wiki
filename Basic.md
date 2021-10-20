@@ -25,17 +25,6 @@ fun main() {
 * is === instanceof. "is" will check and cast too that means we can directly call methods on casted object. Behind the scenes (decomiled code), it will add casting every time we use. ex:((String)x) 
 * abstract class: unlike java, a kotlin abstract class should have atmleast one abstract method.
 
-
-### What happens if we don't mention var/val to the parameters in primary constructor of kotlin.
-
-```
- class Rectangle(height: Double, val length: Double) {
-     val perimeter = (height + length) * 2
-  }
-```
- Adding  var/val to constructor parameters is optional. if we add then compiler will treat them as member variables. If not, it will treat them as arguments for constructor only. 
-In above sample code, it will create only 2 member variable 'perimeter, length'.
-
 ### Types:
 * In Kotlin, everything is an object in the sense that we can call member functions and properties on any variable
 * Unlike some other languages, there are no implicit widening conversions for numbers in Kotlin. For example, a function with a Double parameter can be called only on Double values, but not Float, Int, or other numeric values.
