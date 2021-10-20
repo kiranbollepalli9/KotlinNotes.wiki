@@ -52,3 +52,14 @@ one.times(3)    ==> int var10000 = one * 3
 * It can not be used on primitive data types like Int etc. Maybe decompiled code initializes primitive datatypes that why.
 * If we use lateinit property before initializing then we get an exception.
 * To check is property initialized or not use "isInitialized".
+
+### isInitialized  unresolved reference
+```
+lateinit var lazyData: String
+
+fun doSomething() {
+   if(lazyData.isInitialized) {  -- Compilation error.
+   }
+}
+```
+* Solution: this::square.isInitialized
