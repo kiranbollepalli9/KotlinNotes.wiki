@@ -14,3 +14,15 @@ interface Person : Named {
     override val name: String get() = "$firstName $lastName" // impl of its accessor
 }
 ```   
+
+### Functional (SAM) interfaces:
+* Functional interface means, interface with single abstract method and zero or more concrete methods.
+* SAM - Single Abstract Method.
+* Advantage is, we can use lambda expressions for implementation of single abstract method. So that we can avoid derived classes.
+
+EX:
+```
+fun interface IntPredicate {
+    fun accept(i: Int) : Boolean
+}
+```
