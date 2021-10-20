@@ -12,6 +12,7 @@
 * In decompiled java code, A constructor will be created from primary constructor params and init blocks will be converted as statements of constructor.
 * Due to above reason, primary constructor params can be used in init blocks directly but not  Secondary constructor params.
 * Due to same reason, init blocks are executed before secondary constructor bodies.
+
  Kotlin:
 ```
   class Person(var name:String, val age:Int) {
@@ -61,7 +62,7 @@ public final class Person {
 }
 ```
 
-### What happens if we don't mention var/val to the parameters in primary constructor of kotlin.
+**What happens if we don't mention var/val to the parameters in primary constructor of kotlin?**
 
 ```
  class Rectangle(height: Double, val length: Double) {
@@ -71,7 +72,7 @@ public final class Person {
  Adding  var/val to constructor parameters is optional. if we add then compiler will treat them as member variables. If not, it will treat them as arguments for constructor only. 
 In above sample code, it will create only 2 member variable 'perimeter, length'.
 
-* Secondary Constructor:
+### Secondary Constructor:
     * A kotlin class can have multiple secondary constructors.
     * If class has primary constructor, then each secondary constructor need to deligate to primary constructor, either directly or indirectly through another secondary constructor.
     * var / val on secondary constructor parameters are not allowed. i.e., secondary constructor params can not become member variables.
@@ -84,10 +85,10 @@ In above sample code, it will create only 2 member variable 'perimeter, length'.
            lastName = lName
       }
 ```
-Abstract class:
+### Abstract class:
 * Unlike Java, a kotlin abstract class should have at least one abstract function.
 
-Inheritance:
+### Inheritance:
 
 ```
 open class Base( open val data: String )
