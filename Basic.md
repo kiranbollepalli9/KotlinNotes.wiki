@@ -41,4 +41,14 @@ one.times(3)    ==> int var10000 = one * 3
 * Only primitive and string types are allowed. Custom classes as const not allowed.
 * It must be top-level property or a member of an object declaration or a component object.
 * It can not have a custom getter.
-* As per decomiled code,  When we use const property in a method, internally it will create new variable with the value instead of referring it.
+* Only "val" type can be used for const.
+* As per decompiled code,  When we use const property in a method, internally it will create new variable with the value instead of referring it. That might be the reason for primitives/string type restriction.
+
+### lateinit:
+* It is used only on "var" types.
+
+  Ex: lateinit var lazyData: String
+* It is used only for non-null values.
+* It can not be used on primitive data types like Int etc. Maybe decompiled code initializes primitive datatypes that why.
+* If we use lateinit property before initializing then we get an exception.
+* To check is property initialized or not use "isInitialized".
