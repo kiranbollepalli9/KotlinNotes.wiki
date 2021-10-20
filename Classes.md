@@ -72,7 +72,7 @@ public final class Person {
  Adding  var/val to constructor parameters is optional. if we add then compiler will treat them as member variables. If not, it will treat them as arguments for constructor only. 
 In above sample code, it will create only 2 member variable 'perimeter, length'.
 
-### Secondary Constructor:
+### Secondary Constructor
     * A kotlin class can have multiple secondary constructors.
     * If class has primary constructor, then each secondary constructor need to deligate to primary constructor, either directly or indirectly through another secondary constructor.
     * var / val on secondary constructor parameters are not allowed. i.e., secondary constructor params can not become member variables.
@@ -85,10 +85,10 @@ In above sample code, it will create only 2 member variable 'perimeter, length'.
            lastName = lName
       }
 ```
-### Abstract class:
+### Abstract class
 * Unlike Java, a kotlin abstract class should have at least one abstract function.
 
-### Inheritance:
+### Inheritance
 
 ```
 open class Base( open val data: String )
