@@ -114,8 +114,10 @@ class Rectangle: Shape {
     constructor():super(){} -- Valid
 }
 ```
-* If a class is derived from a class and interface which has same function, there will be ambiguity for compiler while calling it from derived class. To avoid it we can specify which superclass method to call by using following notation.
+* If a class is derived from a class and interface which has same function, there will be ambiguity for compiler while calling it from derived class. To avoid it we can specify which superclass method to call by using following notation. [#Overriding-rules](https://kotlinlang.org/docs/inheritance.html#overriding-rules)
 ```
  super<Base>.draw()
  super<CustomInterface>.draw()
 ```
+* Inside an inner class, accessing the superclass of the outer class is done using the super keyword qualified with the outer class name: super@Outer
+[#calling-the-superclass-implementation](https://kotlinlang.org/docs/inheritance.html#calling-the-superclass-implementation)
