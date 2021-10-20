@@ -35,3 +35,10 @@ fun main() {
 
 one.times(3)    ==> int var10000 = one * 3
 ```
+
+### Const:
+* Const  === compile-time constants.
+* Only primitive and string types are allowed. Custom classes as const not allowed.
+* It must be top-level property or a member of an object declaration or a component object.
+* It can not have a custom getter.
+* As per decomiled code,  When we use const property in a method, internally it will create new variable with the value instead of referring it.
