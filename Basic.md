@@ -53,7 +53,7 @@ one.times(3)    ==> int var10000 = one * 3
 * If we use lateinit property before initializing then we get an exception.
 * To check is property initialized or not use "isInitialized".
 
-### isInitialized  unresolved reference
+### **isInitialized**  unresolved reference error
 ```
 lateinit var lazyData: String
 
@@ -62,4 +62,4 @@ fun doSomething() {
    }
 }
 ```
-* Solution: this::square.isInitialized
+Solution: this::lazyData.isInitialized [#unresolved-reference-unresolved-reference-isinitialized](https://stackoverflow.com/questions/47052164/unresolved-reference-unresolved-reference-isinitialized)
