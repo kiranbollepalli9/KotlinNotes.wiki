@@ -60,6 +60,17 @@ public final class Person {
    }
 }
 ```
+
+### What happens if we don't mention var/val to the parameters in primary constructor of kotlin.
+
+```
+ class Rectangle(height: Double, val length: Double) {
+     val perimeter = (height + length) * 2
+  }
+```
+ Adding  var/val to constructor parameters is optional. if we add then compiler will treat them as member variables. If not, it will treat them as arguments for constructor only. 
+In above sample code, it will create only 2 member variable 'perimeter, length'.
+
 * Secondary Constructor:
     * A kotlin class can have multiple secondary constructors.
     * If class has primary constructor, then each secondary constructor need to deligate to primary constructor, either directly or indirectly through another secondary constructor.
