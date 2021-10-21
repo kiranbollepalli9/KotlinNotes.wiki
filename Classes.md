@@ -133,3 +133,34 @@ class Rectangle: Shape {
 ```
 * Inside an inner class, accessing the superclass of the outer class is done using the super keyword qualified with the outer class name: super@Outer
 [#calling-the-superclass-implementation](https://kotlinlang.org/docs/inheritance.html#calling-the-superclass-implementation)
+
+### Data Class:
+* Data class is like POJO (Plain Old Java Object) class in java.
+* Rules of Data class:
+    * It should have primary constructor.
+    * It should have at least one param in primary constructor.
+    * All params in primary constructor should be of type val / var. If you don't declare any of it, compiler will give error.
+    * A data class can not be open, abstract, sealed or inner.
+    * A data class can be extended from normal class.
+    * A data class internally creates/generate equals(), hashcode(), toString(),copy() and componentN() methods.
+    * A data class can have explicit implementation of hashcode(), equals() and toString(). If so, it will not generate corresponding method.
+    * A data class can not have explicit impl of copy() or componentN(). 
+    * Compiler uses properties defined inside primary constructor for automatically generated methods. I will not consider properties defined in class body.
+
+```
+open class Name(fistName:String, lastName:String) {}
+
+data class User(val fName: String, var lName: String, val age: Int): Name(fName, lName) {
+
+   private lateinit var address: String  // This will not be considered for equals, copy etc generated methods.
+
+    override fun toString(): String {
+        return "UserInfo(fName=" + this.fName +
+                ", lName=" + this.lName +
+                ", address=" + this.address +
+                ", age=" + this.age + ")";
+    }
+}
+
+```
+  
