@@ -144,7 +144,8 @@ class Rectangle: Shape {
     * A data class can be extended from normal class.
     * A data class internally creates/generate equals(), hashcode(), toString(),copy() and componentN() methods.
     * A data class can have explicit implementation of hashcode(), equals() and toString(). If so, it will not generate corresponding method.
-    * A data class can not have explicit impl of copy() or componentN(). 
+    * A data class can not have explicit impl of copy() or component(). 
+    * Standard library data class Pair / Triple.
     * Compiler uses properties defined inside primary constructor for automatically generated methods. I will not consider properties defined in class body.
 
 ```
