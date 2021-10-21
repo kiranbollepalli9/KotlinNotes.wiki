@@ -165,3 +165,28 @@ data class User(val fName: String, var lName: String, val age: Int): Name(fName,
 
 ```
   
+### Sealed Classes:
+* Sealed class has best of Enum + Abstract classes features.
+* Like Enum number, it will have a restricted number of hierarchies/inheritance. It is achieved by defining all hierarchies in same file. If you extend sealed class in another file compiler will give an error.
+* Enum's subtypes contain homogenous and constant states. But each Sealed class subtypes/hierarchies can have hetrogenous and can have different state.
+```
+enum class Result(message:String) {
+  SUCCESS("success"),
+  ERROR("error")
+}
+
+```
+```
+sealed class Result {  // Valid - It will create static inner classes Success, Errror inside Result class and extends Result abstract class.
+    data class Success(val data: Data) : Result()
+    data class Error(val exception: Exception) : Result()
+}
+
+sealed class Result // Valid - It will create two classes extending Result abstract class.
+ data class Success(val data: Data) : Result()
+ data class Error(val exception: Exception) : Result()
+
+```
+* Like abstract class, a sealed class have multiple subclasses. A abstract class can be inherited from a class of any module/package. But for sealed class all subclasses should be in same file.
+* a sealed class can in inherited from a dataclass/ class / sealed class / object class.
+* Since sealed class a finite set of subtypes, while using sealed class in when statement, IDE will autofill the possible subtypes. This is adv over abstract class. [#Mindorks-Sealed-class](https://blog.mindorks.com/learn-kotlin-sealed-classes)
