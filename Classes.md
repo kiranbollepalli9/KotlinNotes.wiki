@@ -193,10 +193,10 @@ sealed class Result // Valid - It will create two classes extending Result abstr
 
 # Object expression and declaration
 * Sometimes you need to create object that is a slight modification of some class, without explicitly declaring sub-class. This is achieved using object expression. It is just like an declaring anonymous inner class in java.
+Ex #1:
 
-Ex:
-
-```java
+Kotlin:
+```
 object AnotherClass {
     fun anotherNamedFun() {
     }
@@ -205,4 +205,59 @@ object AnotherClass {
 AnotherClass.anotherNamedFun()
 
 ```
+Decompiled:
+```
+public final class AnotherClass {
+   @NotNull
+   public static final AnotherClass INSTANCE;
 
+   public final void anotherNamedFun() {
+   }
+
+   private AnotherClass() {
+   }
+
+   static {
+      AnotherClass var0 = new AnotherClass();
+      INSTANCE = var0;
+   }
+}
+
+ AnotherClass.INSTANCE.anotherNamedFun(); // While calling.
+
+```
+* As you see above, for object declaration it will create a class with single instance and when we call a method, it is actually using created single instance. So, it is not static implementation, it is singleton implementation.
+
+Ex #2:
+
+Kotlin:
+```
+open class AnotherClass {
+    open fun anotherNamedFun() {
+    }
+}
+
+var anotherObject = object: AnotherClass() { // object expression.
+     override fun anotherNamedFun() {
+    }
+}
+
+anotherObject.anotherNamedFun()
+
+```
+Decompiled:
+```
+public class AnotherClass {
+   public void anotherNamedFun() {
+   }
+}
+
+private static AnotherClass anotherObject = (AnotherClass)(new AnotherClass() {
+      public void anotherNamedFun() {
+      }
+   });
+
+ 
+anotherObject.anotherNamedFun();
+
+```
