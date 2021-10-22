@@ -320,7 +320,7 @@ anotherObject.anotherNamedFun();
 ```java
 
 class MyClass {
-    companion object Factory {
+    companion object Factory {   // This name is optional.
         fun create(): MyClass = MyClass()
     }
 }
@@ -328,7 +328,6 @@ class MyClass {
 MyClass.create() // Calling with Class name
 
 ```
-
 </td>
 <td>
 
@@ -338,21 +337,18 @@ public final class MyClass {
    @NotNull
    public static final MyClass.Factory Factory = new MyClass.Factory((DefaultConstructorMarker)null);
 
-   public static final class Factory {
+   public static final class Factory { // If kotlin class don't give any name it uses `Companion` as class name.
       @NotNull
       public final MyClass create() {
          return new MyClass();
       }
-
       private Factory() {
       }
-
      ...
    }
 }
 
  MyClass.Factory.create(); // Calling with single static instance.
-
 
 ```
 
