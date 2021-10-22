@@ -230,13 +230,15 @@ public final class AnotherClass {
 
 Ex #2:
 
-Kotlin:
-```
-open class AnotherClass {
-    open fun anotherNamedFun() {
-    }
-}
+<table>
+<tr>
+<th> Kotlin </th>
+<th> Decompiled </th>
+</tr>
+<tr>
+<td>
 
+```java
 var anotherObject = object: AnotherClass() { // object expression.
      override fun anotherNamedFun() {
     }
@@ -245,7 +247,10 @@ var anotherObject = object: AnotherClass() { // object expression.
 anotherObject.anotherNamedFun()
 
 ```
-Decompiled:
+
+</td>
+<td>
+
 ```
 public class AnotherClass {
    public void anotherNamedFun() {
@@ -261,3 +266,7 @@ private static AnotherClass anotherObject = (AnotherClass)(new AnotherClass() {
 anotherObject.anotherNamedFun();
 
 ```
+
+</td>
+</tr>
+</table>
