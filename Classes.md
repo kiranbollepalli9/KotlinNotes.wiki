@@ -134,7 +134,7 @@ class Rectangle: Shape {
 * Inside an inner class, accessing the superclass of the outer class is done using the super keyword qualified with the outer class name: super@Outer
 [#calling-the-superclass-implementation](https://kotlinlang.org/docs/inheritance.html#calling-the-superclass-implementation)
 
-### Data Class:
+### Data Class
 * Data class is like POJO (Plain Old Java Object) class in java.
 * Rules of Data class:
     * It should have primary constructor.
@@ -165,7 +165,7 @@ data class User(val fName: String, var lName: String, val age: Int): Name(fName,
 
 ```
   
-### Sealed Classes:
+### Sealed Classes
 * Sealed class has best of Enum + Abstract classes features.
 * Like Enum number, it will have a restricted number of hierarchies/inheritance. It is achieved by defining all hierarchies in same file. If you extend sealed class in another file compiler will give an error.
 * Enum's subtypes contain homogenous and constant states. But each Sealed class subtypes/hierarchies can have hetrogenous and can have different state.
@@ -188,5 +188,21 @@ sealed class Result // Valid - It will create two classes extending Result abstr
 
 ```
 * Like abstract class, a sealed class have multiple subclasses. A abstract class can be inherited from a class of any module/package. But for sealed class all subclasses should be in same file.
-* a sealed class can in inherited from a dataclass/ class / sealed class / object class.
-* Since sealed class a finite set of subtypes, while using sealed class in when statement, IDE will autofill the possible subtypes. This is adv over abstract class. [#Mindorks-Sealed-class](https://blog.mindorks.com/learn-kotlin-sealed-classes)
+* A sealed class can in inherited from a dataclass/ class / sealed class / object class.
+* Since sealed class is a finite set of subtypes, while using sealed class in when statement, IDE will autofill the possible subtypes. This is adv over abstract class. [#Mindorks-Sealed-class](https://blog.mindorks.com/learn-kotlin-sealed-classes)
+
+# Object expression and declaration
+* Sometimes you need to create object that is a slight modification of some class, without explicitly declaring sub-class. This is achieved using object expression. It is just like an declaring anonymous inner class in java.
+
+Ex:
+
+```java
+object AnotherClass {
+    fun anotherNamedFun() {
+    }
+}
+
+AnotherClass.anotherNamedFun()
+
+```
+
