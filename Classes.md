@@ -195,17 +195,25 @@ sealed class Result // Valid - It will create two classes extending Result abstr
 * Sometimes you need to create object that is a slight modification of some class, without explicitly declaring sub-class. This is achieved using object expression. It is just like an declaring anonymous inner class in java.
 Ex #1:
 
-Kotlin:
+<table>
+<tr>
+<th> Kotlin </th>
+<th> Decompiled </th>
+</tr>
+<tr>
+<td>
+
 ```
 object AnotherClass {
     fun anotherNamedFun() {
     }
 }
-
 AnotherClass.anotherNamedFun()
-
 ```
-Decompiled:
+
+</td>
+<td>
+
 ```
 public final class AnotherClass {
    @NotNull
@@ -226,6 +234,12 @@ public final class AnotherClass {
  AnotherClass.INSTANCE.anotherNamedFun(); // While calling.
 
 ```
+
+
+</td>
+</tr>
+</table>
+
 * As you see above, for object declaration it will create a class with single instance and when we call a method, it is actually using created single instance. So, it is not static implementation, it is singleton implementation.
 
 Ex #2:
@@ -247,11 +261,10 @@ var anotherObject = object: AnotherClass() { // object expression.
 anotherObject.anotherNamedFun()
 
 ```
-
 </td>
 <td>
 
-```
+```java
 public class AnotherClass {
    public void anotherNamedFun() {
    }
@@ -262,7 +275,6 @@ private static AnotherClass anotherObject = (AnotherClass)(new AnotherClass() {
       }
    });
 
- 
 anotherObject.anotherNamedFun();
 
 ```
