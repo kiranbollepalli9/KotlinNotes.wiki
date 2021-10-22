@@ -7,7 +7,7 @@
     class Person(var name:String, var age:Int)  - name and age are constructor parameters and member variables for class too.
     class Person @Inject constructor(var name:String, var age:Int) - "constructor" keyword is only needed when we want to define modifiers or annotations.
 ```
-* Unlike java, primary constructor in kotlin just have variables initialization not logic. we can write logic in "init" block. 
+* Unlike java, primary constructor in kotlin just have params initialization not logic. we can write logic in "init" block. 
 * A class can have multiple init blocks. they will be executed from top to bottom.
 * In decompiled java code, A constructor will be created from primary constructor params and init blocks will be converted as statements of constructor.
 * Due to above reason, primary constructor params can be used in init blocks directly but not  Secondary constructor params.
