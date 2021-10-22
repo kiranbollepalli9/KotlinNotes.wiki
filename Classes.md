@@ -271,6 +271,12 @@ Ex #2:
 <td>
 
 ```java
+
+open class AnotherClass {
+    open fun anotherNamedFun() {
+    }
+}
+
 var anotherObject = object: AnotherClass() { // object expression.
      override fun anotherNamedFun() {
     }
@@ -294,6 +300,59 @@ private static AnotherClass anotherObject = (AnotherClass)(new AnotherClass() {
    });
 
 anotherObject.anotherNamedFun();
+
+```
+
+</td>
+</tr>
+</table>
+
+* Above example is equalent to anonymous inner class of java.
+* An Object declaration inside a class is marked with `companion` keyword.
+<table>
+<tr>
+<th> Kotlin </th>
+<th> Decompiled </th>
+</tr>
+<tr>
+<td>
+
+```java
+
+class MyClass {
+    companion object Factory {
+        fun create(): MyClass = MyClass()
+    }
+}
+
+MyClass.create() // Calling with Class name
+
+```
+
+</td>
+<td>
+
+```java
+
+public final class MyClass {
+   @NotNull
+   public static final MyClass.Factory Factory = new MyClass.Factory((DefaultConstructorMarker)null);
+
+   public static final class Factory {
+      @NotNull
+      public final MyClass create() {
+         return new MyClass();
+      }
+
+      private Factory() {
+      }
+
+     ...
+   }
+}
+
+ MyClass.Factory.create(); // Calling with single static instance.
+
 
 ```
 
