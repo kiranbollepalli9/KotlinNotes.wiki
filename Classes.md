@@ -13,8 +13,15 @@
 * Due to above reason, primary constructor params can be used in init blocks directly but not  Secondary constructor params.
 * Due to same reason, init blocks are executed before secondary constructor bodies.
 
- Kotlin:
-```
+
+<table>
+<tr>
+<th> Kotlin </th>
+<th> Decompiled </th>
+</tr>
+<tr>
+<td>
+ ```java
   class Person(var name:String, val age:Int) {
     init {
         println("First initializer block that prints $name")
@@ -26,8 +33,10 @@
 }
 
 ``` 
-Decompiled Java:
-```
+</td>
+<td>
+
+```java
 public final class Person {
    @NotNull
    private String name;
@@ -61,6 +70,10 @@ public final class Person {
    }
 }
 ```
+
+</td>
+</tr>
+</table>
 
 **What happens if we don't mention var/val to the parameters in primary constructor of kotlin?**
 
@@ -193,6 +206,7 @@ sealed class Result // Valid - It will create two classes extending Result abstr
 
 # Object expression and declaration
 * Sometimes you need to create object that is a slight modification of some class, without explicitly declaring sub-class. This is achieved using object expression. It is just like an declaring anonymous inner class in java.
+
 Ex #1:
 
 <table>
@@ -203,7 +217,7 @@ Ex #1:
 <tr>
 <td>
 
-```
+```java
 object AnotherClass {
     fun anotherNamedFun() {
     }
@@ -214,7 +228,7 @@ AnotherClass.anotherNamedFun()
 </td>
 <td>
 
-```
+```java
 public final class AnotherClass {
    @NotNull
    public static final AnotherClass INSTANCE;
