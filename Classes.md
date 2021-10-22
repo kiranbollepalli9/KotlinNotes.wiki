@@ -21,6 +21,7 @@
 </tr>
 <tr>
 <td>
+
  ```java
   class Person(var name:String, val age:Int) {
     init {
@@ -34,9 +35,11 @@
 
 ``` 
 </td>
+
 <td>
 
 ```java
+
 public final class Person {
    @NotNull
    private String name;
@@ -69,6 +72,7 @@ public final class Person {
       System.out.println(var3);
    }
 }
+
 ```
 
 </td>
