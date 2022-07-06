@@ -412,7 +412,7 @@ class DirectoryExplorer(val user: String) {
 
    inner class PermissionChecker { // added inner keyword
         fun validatePermission() {
-            println(user) // we  not access outer class variables.
+            println(user) // we can now access outer class variables.
             
             // functionality
         }
