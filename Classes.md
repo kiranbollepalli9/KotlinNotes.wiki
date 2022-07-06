@@ -380,3 +380,57 @@ Data(123).printData()
 Data().printData()
 
 ```
+
+### Nested class:
+
+```
+class DirectoryExplorer(val user: String) {
+
+    class PermissionChecker {
+        fun validatePermission() {
+            // we can not access outer class variables ex: "user" can not be accessible.
+
+            // functionality
+        }
+    }
+
+    fun showList(path: String) {
+        val permissionChecker = PermissionChecker()
+        permissionChecker.validatePermission()
+        // functionality
+    }
+}
+
+val explorer = DirectoryExplorer("Kiran")
+
+val permissionChecker = DirectoryExplorer.PermissionChecker() // valid
+```
+In above case we can directly access inner class and create instance of it. But inner class can not access outer class variables.
+
+```
+class DirectoryExplorer(val user: String) {
+
+   inner class PermissionChecker { // added inner keyword
+        fun validatePermission() {
+            println(user) // we  not access outer class variables.
+            
+            // functionality
+        }
+    }
+
+    fun showList(path: String) {
+        val permissionChecker = PermissionChecker()
+        permissionChecker.validatePermission()
+        // functionality
+    }
+}
+
+val explorer = DirectoryExplorer("Kiran")
+
+val permissionChecker = DirectoryExplorer.PermissionChecker() // invalid.
+
+val permissionChecker = DirectoryExplorer("Kiran").PermissionChecker() // valid.
+
+val permissionChecker1 = explorer.PermissionChecker() // valid.
+
+```
