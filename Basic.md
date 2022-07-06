@@ -63,3 +63,18 @@ fun doSomething() {
 }
 ```
 Solution: this::lazyData.isInitialized [#unresolved-reference-unresolved-reference-isinitialized](https://stackoverflow.com/questions/47052164/unresolved-reference-unresolved-reference-isinitialized)
+
+### Backing field & Backing Property
+* A Backing Field is just a field that will be generated for a property in a class only if it uses the default implementation of at least one of the accessors. In following example 'field' is backing filed.
+```
+lass User{
+    var firstName : String  
+        get() = field
+        set(value) {field = value}
+    
+   var lastName : String  
+        get() = field
+        set(value) {field = value}
+}
+```
+For more details, https://medium.com/@nomanr/backing-field-in-kotlin-explained-9f903f27946c
