@@ -367,10 +367,10 @@ class Data(val value: Int) {
 
     companion object {
         const val DEFAULT =-1
-        //           v--- factory method
+        // factory method
         operator fun invoke(value: String): Data = Data(value.toInt())
 
-        //           v--- overloading invoke operator
+        // overloading invoke operator
         operator fun invoke(): Data = Data(DEFAULT)
     }
 }
