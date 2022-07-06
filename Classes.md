@@ -194,7 +194,7 @@ enum class Result(message:String) {
 
 ```
 ```
-sealed class Result {  // Valid - It will create static inner classes Success, Errror inside Result class and extends Result abstract class.
+sealed class Result {  // Valid - It will create static inner classes Success, Error inside Result class and extends Result abstract class.
     data class Success(val data: Data) : Result()
     data class Error(val exception: Exception) : Result()
 }
@@ -204,6 +204,7 @@ sealed class Result // Valid - It will create two classes extending Result abstr
  data class Error(val exception: Exception) : Result()
 
 ```
+* As we see, subclasses not necessarily to be inside sealed class. They can be outside too but only restriction is, all subtypes should be on same file.
 * Like abstract class, a sealed class have multiple subclasses. A abstract class can be inherited from a class of any module/package. But for sealed class all subclasses should be in same file.
 * A sealed class can in inherited from a dataclass/ class / sealed class / object class.
 * Since sealed class is a finite set of subtypes, while using sealed class in when statement, IDE will autofill the possible subtypes. This is adv over abstract class. [#Mindorks-Sealed-class](https://blog.mindorks.com/learn-kotlin-sealed-classes)
