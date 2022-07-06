@@ -358,6 +358,7 @@ public final class MyClass {
 
 ### invoke operator
 
+```
 class Data(val value: Int) {
 
     fun printData() {
@@ -377,3 +378,5 @@ class Data(val value: Int) {
 Data(123).printData()
 
 Data().printData()
+
+```
