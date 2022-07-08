@@ -4,6 +4,7 @@
 * Structured concurrency also ensures that any errors in the code are properly reported and are never lost.
 
 ### Coroutine Scope
+### Scope Builder
 ### Coroutine Builder
 #### runBlocking: 
 * It is a coroutine builder that bridges the non-coroutine world of a regular fun main() and the code with coroutines inside of runBlocking { ... } curly braces. 
@@ -14,3 +15,7 @@
 ### Dispatchers
 ### Continuation
  
+
+#### Quiz:
+* is it possible to create a new scope without starting a new coroutine. 
+  Ans: **coroutineScope**
