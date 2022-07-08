@@ -1,4 +1,8 @@
 * A coroutine is an instance of suspendable computation. It is conceptually similar to a thread, in the sense that it takes a block of code to run that works concurrently with the rest of the code. However, a coroutine is not bound to any particular thread. It may suspend its execution in one thread and resume in another one.
+* Coroutines follow a principle of structured concurrency which means that new coroutines can be only launched in a specific [CoroutineScope](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-scope/index.html) which delimits the lifetime of the coroutine.
+* Structured concurrency ensures that they are not lost and do not leak. An outer scope cannot complete until all its children coroutines complete. 
+* Structured concurrency also ensures that any errors in the code are properly reported and are never lost.
+
 ### Coroutine Scope
 ### Coroutine Builder
 #### runBlocking: 
